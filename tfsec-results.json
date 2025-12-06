@@ -1,0 +1,258 @@
+{
+	"results": [
+		{
+			"rule_id": "AVD-AWS-0104",
+			"long_id": "aws-ec2-no-public-egress-sgr",
+			"rule_description": "An egress security group rule allows traffic to /0.",
+			"rule_provider": "aws",
+			"rule_service": "ec2",
+			"impact": "Your port is egressing data to the internet",
+			"resolution": "Set a more restrictive cidr range",
+			"links": [
+				"https://aquasecurity.github.io/tfsec/latest/checks/aws/ec2/no-public-egress-sgr/",
+				"https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/security_group"
+			],
+			"description": "Security group rule allows egress to multiple public internet addresses.",
+			"severity": "CRITICAL",
+			"warning": false,
+			"status": 0,
+			"resource": "aws_security_group.app",
+			"location": {
+				"filename": "/tmp/workspaces/3410675a-4c2c-46af-80e9-2cf8a1542f01/code/security-groups.tf",
+				"start_line": 88,
+				"end_line": 88
+			}
+		},
+		{
+			"rule_id": "AVD-AWS-0104",
+			"long_id": "aws-ec2-no-public-egress-sgr",
+			"rule_description": "An egress security group rule allows traffic to /0.",
+			"rule_provider": "aws",
+			"rule_service": "ec2",
+			"impact": "Your port is egressing data to the internet",
+			"resolution": "Set a more restrictive cidr range",
+			"links": [
+				"https://aquasecurity.github.io/tfsec/latest/checks/aws/ec2/no-public-egress-sgr/",
+				"https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/security_group"
+			],
+			"description": "Security group rule allows egress to multiple public internet addresses.",
+			"severity": "CRITICAL",
+			"warning": false,
+			"status": 0,
+			"resource": "aws_security_group.alb",
+			"location": {
+				"filename": "/tmp/workspaces/3410675a-4c2c-46af-80e9-2cf8a1542f01/code/security-groups.tf",
+				"start_line": 31,
+				"end_line": 31
+			}
+		},
+		{
+			"rule_id": "AVD-AWS-0107",
+			"long_id": "aws-ec2-no-public-ingress-sgr",
+			"rule_description": "An ingress security group rule allows traffic from /0.",
+			"rule_provider": "aws",
+			"rule_service": "ec2",
+			"impact": "Your port exposed to the internet",
+			"resolution": "Set a more restrictive cidr range",
+			"links": [
+				"https://aquasecurity.github.io/tfsec/latest/checks/aws/ec2/no-public-ingress-sgr/",
+				"https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/security_group_rule#cidr_blocks"
+			],
+			"description": "Security group rule allows ingress from public internet.",
+			"severity": "CRITICAL",
+			"warning": false,
+			"status": 0,
+			"resource": "aws_security_group.alb",
+			"location": {
+				"filename": "/tmp/workspaces/3410675a-4c2c-46af-80e9-2cf8a1542f01/code/security-groups.tf",
+				"start_line": 22,
+				"end_line": 22
+			}
+		},
+		{
+			"rule_id": "AVD-AWS-0107",
+			"long_id": "aws-ec2-no-public-ingress-sgr",
+			"rule_description": "An ingress security group rule allows traffic from /0.",
+			"rule_provider": "aws",
+			"rule_service": "ec2",
+			"impact": "Your port exposed to the internet",
+			"resolution": "Set a more restrictive cidr range",
+			"links": [
+				"https://aquasecurity.github.io/tfsec/latest/checks/aws/ec2/no-public-ingress-sgr/",
+				"https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/security_group_rule#cidr_blocks"
+			],
+			"description": "Security group rule allows ingress from public internet.",
+			"severity": "CRITICAL",
+			"warning": false,
+			"status": 0,
+			"resource": "aws_security_group.alb",
+			"location": {
+				"filename": "/tmp/workspaces/3410675a-4c2c-46af-80e9-2cf8a1542f01/code/security-groups.tf",
+				"start_line": 13,
+				"end_line": 13
+			}
+		},
+		{
+			"rule_id": "AVD-AWS-0178",
+			"long_id": "aws-ec2-require-vpc-flow-logs-for-all-vpcs",
+			"rule_description": "VPC Flow Logs is a feature that enables you to capture information about the IP traffic going to and from network interfaces in your VPC. After you've created a flow log, you can view and retrieve its data in Amazon CloudWatch Logs. It is recommended that VPC Flow Logs be enabled for packet \"Rejects\" for VPCs.",
+			"rule_provider": "aws",
+			"rule_service": "ec2",
+			"impact": "Without VPC flow logs, you risk not having enough information about network traffic flow to investigate incidents or identify security issues.",
+			"resolution": "Enable flow logs for VPC",
+			"links": [
+				"https://aquasecurity.github.io/tfsec/latest/checks/aws/ec2/require-vpc-flow-logs-for-all-vpcs/"
+			],
+			"description": "VPC Flow Logs is not enabled for VPC ",
+			"severity": "MEDIUM",
+			"warning": false,
+			"status": 0,
+			"resource": "module.vpc",
+			"location": {
+				"filename": "git::https:/github.com/terraform-aws-modules/terraform-aws-vpc?ref=26c38a66f12e7c6c93b6a2ba127ad68981a48671/main.tf",
+				"start_line": 29,
+				"end_line": 52
+			}
+		},
+		{
+			"rule_id": "AVD-AWS-0054",
+			"long_id": "aws-elb-http-not-used",
+			"rule_description": "Use of plain HTTP.",
+			"rule_provider": "aws",
+			"rule_service": "elb",
+			"impact": "Your traffic is not protected",
+			"resolution": "Switch to HTTPS to benefit from TLS security features",
+			"links": [
+				"https://aquasecurity.github.io/tfsec/latest/checks/aws/elb/http-not-used/",
+				"https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/lb_listener"
+			],
+			"description": "Listener for application load balancer does not use HTTPS.",
+			"severity": "CRITICAL",
+			"warning": false,
+			"status": 0,
+			"resource": "module.alb",
+			"location": {
+				"filename": "git::https:/github.com/terraform-aws-modules/terraform-aws-alb?ref=222bae0825c4fabf6f91f4652511fa5953bc9c73/main.tf",
+				"start_line": 193,
+				"end_line": 193
+			}
+		},
+		{
+			"rule_id": "AVD-AWS-0176",
+			"long_id": "aws-rds-enable-iam-auth",
+			"rule_description": "RDS IAM Database Authentication Disabled",
+			"rule_provider": "aws",
+			"rule_service": "rds",
+			"impact": "",
+			"resolution": "Modify the PostgreSQL and MySQL type RDS instances to enable IAM database authentication.",
+			"links": [
+				"https://aquasecurity.github.io/tfsec/latest/checks/aws/rds/enable-iam-auth/"
+			],
+			"description": "Instance does not have IAM Authentication enabled",
+			"severity": "MEDIUM",
+			"warning": false,
+			"status": 0,
+			"resource": "aws_db_instance.master",
+			"location": {
+				"filename": "/tmp/workspaces/3410675a-4c2c-46af-80e9-2cf8a1542f01/code/database.tf",
+				"start_line": 37,
+				"end_line": 90
+			}
+		},
+		{
+			"rule_id": "AVD-AWS-0078",
+			"long_id": "aws-rds-enable-performance-insights-encryption",
+			"rule_description": "Encryption for RDS Performance Insights should be enabled.",
+			"rule_provider": "aws",
+			"rule_service": "rds",
+			"impact": "Data can be read from the RDS Performance Insights if it is compromised",
+			"resolution": "Enable encryption for RDS clusters and instances",
+			"links": [
+				"https://aquasecurity.github.io/tfsec/latest/checks/aws/rds/enable-performance-insights-encryption/",
+				"https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/rds_cluster_instance#performance_insights_kms_key_id",
+				"https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/db_instance#performance_insights_kms_key_id"
+			],
+			"description": "Instance has performance insights enabled without encryption.",
+			"severity": "HIGH",
+			"warning": false,
+			"status": 0,
+			"resource": "aws_db_instance.read_replica_1",
+			"location": {
+				"filename": "/tmp/workspaces/3410675a-4c2c-46af-80e9-2cf8a1542f01/code/database.tf",
+				"start_line": 93,
+				"end_line": 124
+			}
+		},
+		{
+			"rule_id": "AVD-AWS-0078",
+			"long_id": "aws-rds-enable-performance-insights-encryption",
+			"rule_description": "Encryption for RDS Performance Insights should be enabled.",
+			"rule_provider": "aws",
+			"rule_service": "rds",
+			"impact": "Data can be read from the RDS Performance Insights if it is compromised",
+			"resolution": "Enable encryption for RDS clusters and instances",
+			"links": [
+				"https://aquasecurity.github.io/tfsec/latest/checks/aws/rds/enable-performance-insights-encryption/",
+				"https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/rds_cluster_instance#performance_insights_kms_key_id",
+				"https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/db_instance#performance_insights_kms_key_id"
+			],
+			"description": "Instance has performance insights enabled without encryption.",
+			"severity": "HIGH",
+			"warning": false,
+			"status": 0,
+			"resource": "aws_db_instance.master",
+			"location": {
+				"filename": "/tmp/workspaces/3410675a-4c2c-46af-80e9-2cf8a1542f01/code/database.tf",
+				"start_line": 37,
+				"end_line": 90
+			}
+		},
+		{
+			"rule_id": "AVD-AWS-0078",
+			"long_id": "aws-rds-enable-performance-insights-encryption",
+			"rule_description": "Encryption for RDS Performance Insights should be enabled.",
+			"rule_provider": "aws",
+			"rule_service": "rds",
+			"impact": "Data can be read from the RDS Performance Insights if it is compromised",
+			"resolution": "Enable encryption for RDS clusters and instances",
+			"links": [
+				"https://aquasecurity.github.io/tfsec/latest/checks/aws/rds/enable-performance-insights-encryption/",
+				"https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/rds_cluster_instance#performance_insights_kms_key_id",
+				"https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/db_instance#performance_insights_kms_key_id"
+			],
+			"description": "Instance has performance insights enabled without encryption.",
+			"severity": "HIGH",
+			"warning": false,
+			"status": 0,
+			"resource": "aws_db_instance.read_replica_2",
+			"location": {
+				"filename": "/tmp/workspaces/3410675a-4c2c-46af-80e9-2cf8a1542f01/code/database.tf",
+				"start_line": 127,
+				"end_line": 158
+			}
+		},
+		{
+			"rule_id": "AVD-AWS-0098",
+			"long_id": "aws-ssm-secret-use-customer-key",
+			"rule_description": "Secrets Manager should use customer managed keys",
+			"rule_provider": "aws",
+			"rule_service": "ssm",
+			"impact": "Using AWS managed keys reduces the flexibility and control over the encryption key",
+			"resolution": "Use customer managed keys",
+			"links": [
+				"https://aquasecurity.github.io/tfsec/latest/checks/aws/ssm/secret-use-customer-key/",
+				"https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/secretsmanager_secret#kms_key_id"
+			],
+			"description": "Secret explicitly uses the default key.",
+			"severity": "LOW",
+			"warning": false,
+			"status": 0,
+			"resource": "aws_secretsmanager_secret.db_credentials",
+			"location": {
+				"filename": "/tmp/workspaces/3410675a-4c2c-46af-80e9-2cf8a1542f01/code/launch-template.tf",
+				"start_line": 52,
+				"end_line": 60
+			}
+		}
+	]
+}

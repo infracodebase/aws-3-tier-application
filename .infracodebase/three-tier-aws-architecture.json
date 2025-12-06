@@ -1,0 +1,246 @@
+{
+  "nodes": [
+    {
+      "id": "route53",
+      "label": "Route 53",
+      "subtitle": "DNS Service",
+      "icon": "/icons/aws/network/route-53.png"
+    },
+    {
+      "id": "igw",
+      "label": "Internet Gateway",
+      "subtitle": "vpc-igw",
+      "icon": "/icons/aws/general/internet-gateway.png"
+    },
+    {
+      "id": "vpc",
+      "label": "VPC",
+      "subtitle": "three-tier-app-prod-vpc",
+      "icon": "/icons/aws/network/vpc.png"
+    },
+    {
+      "id": "alb1",
+      "label": "Application Load Balancer",
+      "subtitle": "three-tier-app-prod-alb",
+      "icon": "/icons/aws/network/elb-application-load-balancer.png"
+    },
+    {
+      "id": "nat1",
+      "label": "NAT Gateway",
+      "subtitle": "us-west-2a",
+      "icon": "/icons/aws/network/nat-gateway.png"
+    },
+    {
+      "id": "nat2",
+      "label": "NAT Gateway",
+      "subtitle": "us-west-2b",
+      "icon": "/icons/aws/network/nat-gateway.png"
+    },
+    {
+      "id": "nat3",
+      "label": "NAT Gateway",
+      "subtitle": "us-west-2c",
+      "icon": "/icons/aws/network/nat-gateway.png"
+    },
+    {
+      "id": "asg",
+      "label": "Auto Scaling Group",
+      "subtitle": "three-tier-app-prod-asg",
+      "icon": "/icons/aws/management/auto-scaling.png"
+    },
+    {
+      "id": "ec2-1",
+      "label": "EC2",
+      "subtitle": "app-instance-1",
+      "icon": "/icons/aws/compute/ec2.png"
+    },
+    {
+      "id": "ec2-2",
+      "label": "EC2",
+      "subtitle": "app-instance-2",
+      "icon": "/icons/aws/compute/ec2.png"
+    },
+    {
+      "id": "ec2-3",
+      "label": "EC2",
+      "subtitle": "app-instance-3",
+      "icon": "/icons/aws/compute/ec2.png"
+    },
+    {
+      "id": "ec2-4",
+      "label": "EC2",
+      "subtitle": "app-instance-4",
+      "icon": "/icons/aws/compute/ec2.png"
+    },
+    {
+      "id": "ec2-5",
+      "label": "EC2",
+      "subtitle": "app-instance-5",
+      "icon": "/icons/aws/compute/ec2.png"
+    },
+    {
+      "id": "ec2-6",
+      "label": "EC2",
+      "subtitle": "app-instance-6",
+      "icon": "/icons/aws/compute/ec2.png"
+    },
+    {
+      "id": "rds-master",
+      "label": "RDS MySQL",
+      "subtitle": "master-db",
+      "icon": "/icons/aws/database/rds-mysql-instance.png"
+    },
+    {
+      "id": "rds-read1",
+      "label": "RDS MySQL",
+      "subtitle": "read-replica-1",
+      "icon": "/icons/aws/database/rds-mysql-instance.png"
+    },
+    {
+      "id": "rds-read2",
+      "label": "RDS MySQL",
+      "subtitle": "read-replica-2",
+      "icon": "/icons/aws/database/rds-mysql-instance.png"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "route53",
+      "target": "alb1",
+      "label": "DNS resolution"
+    },
+    {
+      "id": "e2",
+      "source": "igw",
+      "target": "vpc",
+      "label": "internet access"
+    },
+    {
+      "id": "e3",
+      "source": "alb1",
+      "target": "asg",
+      "label": "distributes traffic"
+    },
+    {
+      "id": "e4",
+      "source": "asg",
+      "target": "ec2-1",
+      "label": "manages"
+    },
+    {
+      "id": "e5",
+      "source": "asg",
+      "target": "ec2-2",
+      "label": "manages"
+    },
+    {
+      "id": "e6",
+      "source": "asg",
+      "target": "ec2-3",
+      "label": "manages"
+    },
+    {
+      "id": "e7",
+      "source": "asg",
+      "target": "ec2-4",
+      "label": "manages"
+    },
+    {
+      "id": "e8",
+      "source": "asg",
+      "target": "ec2-5",
+      "label": "manages"
+    },
+    {
+      "id": "e9",
+      "source": "asg",
+      "target": "ec2-6",
+      "label": "manages"
+    },
+    {
+      "id": "e10",
+      "source": "nat1",
+      "target": "ec2-1",
+      "label": "outbound internet"
+    },
+    {
+      "id": "e11",
+      "source": "nat1",
+      "target": "ec2-2",
+      "label": "outbound internet"
+    },
+    {
+      "id": "e12",
+      "source": "nat2",
+      "target": "ec2-3",
+      "label": "outbound internet"
+    },
+    {
+      "id": "e13",
+      "source": "nat2",
+      "target": "ec2-4",
+      "label": "outbound internet"
+    },
+    {
+      "id": "e14",
+      "source": "nat3",
+      "target": "ec2-5",
+      "label": "outbound internet"
+    },
+    {
+      "id": "e15",
+      "source": "nat3",
+      "target": "ec2-6",
+      "label": "outbound internet"
+    },
+    {
+      "id": "e16",
+      "source": "ec2-1",
+      "target": "rds-master",
+      "label": "writes"
+    },
+    {
+      "id": "e17",
+      "source": "ec2-2",
+      "target": "rds-master",
+      "label": "writes"
+    },
+    {
+      "id": "e18",
+      "source": "ec2-3",
+      "target": "rds-read1",
+      "label": "reads"
+    },
+    {
+      "id": "e19",
+      "source": "ec2-4",
+      "target": "rds-read1",
+      "label": "reads"
+    },
+    {
+      "id": "e20",
+      "source": "ec2-5",
+      "target": "rds-read2",
+      "label": "reads"
+    },
+    {
+      "id": "e21",
+      "source": "ec2-6",
+      "target": "rds-read2",
+      "label": "reads"
+    },
+    {
+      "id": "e22",
+      "source": "rds-master",
+      "target": "rds-read1",
+      "label": "replicates"
+    },
+    {
+      "id": "e23",
+      "source": "rds-master",
+      "target": "rds-read2",
+      "label": "replicates"
+    }
+  ]
+}

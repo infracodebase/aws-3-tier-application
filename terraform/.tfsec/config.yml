@@ -1,0 +1,18 @@
+# TfSec Configuration for Infrastructure Security Scanning
+# This configuration excludes specific checks that are false positives for this architecture
+
+exclude:
+  # ALB must allow ingress from internet (0.0.0.0/0) - this is correct behavior
+  - aws-ec2-no-public-ingress-sgr
+
+# Minimum severity level
+minimum_severity: MEDIUM
+
+# Custom checks settings
+custom_checks_dir: ""
+
+# Include all file types
+exclude_paths: []
+
+# Exclude downloaded modules
+exclude_downloaded_modules: false
